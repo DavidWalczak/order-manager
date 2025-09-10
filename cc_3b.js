@@ -45,11 +45,12 @@ let popped_inventory= inventory.pop();
 console.log(" ");
 console.log(popped_inventory);
 
-inventory[2[2]]= 18.99;
-inventory[1][3]= 1300;
+inventory[2].price= 18.99;
+inventory[3].stock= 2;
 
 console.log(" ")
 
 inventory.forEach(product => {
     console.log(product.sku, " | ", product.name, " | ", product.price," | ", product.stock)
 });
+
