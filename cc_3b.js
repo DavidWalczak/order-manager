@@ -54,6 +54,8 @@ inventory.forEach(product => {
     console.log(product.sku, " | ", product.name, " | ", product.price," | ", product.stock)
 });
 
+console.log(" ")
+
 let orders= [
     {
         orderID: "Gumbo Dads Order",
@@ -105,13 +107,30 @@ orders.forEach(order => {
     console.log(result);
 });
 
+console.log(" ")
+
 inventory.forEach(product => {
     console.log(product.sku, " | ", product.name, " | ", product.price," | ", product.stock)
 });
 
+console.log(" ")
+
 const totalInventoryValue = inventory.reduce((acc,item) => {
     return acc + (item.price*item.stock)
 }, 0);
+
 console.log(`Total Inventory Value: $${totalInventoryValue.toFixed(2)}`)
+
+const lowStockItem = inventory.filter(item => item.stock <= 5);
+
+console.log("Low Stock Items (<5 units): ")
+lowStockItem.forEach(item => {
+console.log(`${item.name} (SKU: ${item.sku}) - Stock: ${item.stock}`);
+});
+
+const priceList= inventory.map(item => `${item.sku} - $${item.price.toFixed(2)}`);
+
+console.log("Price List: ")
+console.log(priceList.join(", \n"))
 
 
