@@ -89,7 +89,7 @@ function processOrder(orders) {
         if (product.stock < item.quantity) {
             return `Order: ${orders.orderID} failed: Not enough stock for ${product.name}. Requested: ${item.quantity}, Available: ${product.stock}`;
         }
-        tempChanges.push({product, quantityt: item.quantity});
+        tempChanges.push({product, quantity: item.quantity});
         total += product.price * item.quantity;
     }
 
@@ -104,3 +104,14 @@ orders.forEach(order => {
     const result = processOrder(order);
     console.log(result);
 });
+
+inventory.forEach(product => {
+    console.log(product.sku, " | ", product.name, " | ", product.price," | ", product.stock)
+});
+
+const totalInventoryValue = inventory.reduce((acc,item) => {
+    return acc + (item.price*item.stock)
+}, 0);
+console.log(`Total Inventory Value: $${totalInventoryValue.toFixed(2)}`)
+
+
